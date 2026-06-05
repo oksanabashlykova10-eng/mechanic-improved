@@ -14,126 +14,153 @@
     --txt:#eaffff;
     --muted:rgba(234,255,255,.75);
     --danger:#ff2b2b;
+
+    /* ЭСТЕТИКА: Неоновые темы для разделов */
+    --th-tasks:   #FFB347; /* Оранжево-золотой */
+    --th-look:    #FF69B4; /* Розовый */
+    --th-gears:   #00FA9A; /* Неоново-зеленый */
+    --th-screens: #00FFFF; /* Бирюзовый (Cyan) */
+    --th-audio:   #DDA0DD; /* Пурпурный */
+    --th-code:    #87CEFA; /* Голубой */
+
+    /* ЭСТЕТИКА: Оттенки для мелкого текста (подразделов) */
+    --lbl-tasks:   #FFE4B5;
+    --lbl-look:    #FFB6C1;
+    --lbl-gears:   #98FB98;
+    --lbl-screens: #1E90FF; /* Синий неон для подразделов заставок */
+    --lbl-audio:   #E6E6FA;
+    --lbl-code:    #E0FFFF;
   }
   html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial; background:var(--bg); color:var(--txt); overflow:hidden;}
   *{box-sizing:border-box;}
   a{color:var(--ui)}
-  .wrap{position:relative; height:100%; display:grid; grid-template-columns: 420px 1fr; gap:14px; padding:14px;}
-  /* Stars background */
+  
+  /* Расширена левая панель для большего "воздуха" */
+  .wrap{position:relative; height:100%; display:grid; grid-template-columns: 480px 1fr; gap:18px; padding:18px;}
+  
   canvas#stars{position:fixed; inset:0; z-index:0;}
-  .pane{position:relative; z-index:1; border:1px solid var(--stroke); background:linear-gradient(180deg, rgba(10,14,22,.78), rgba(10,14,22,.55)); border-radius:18px; box-shadow:0 0 30px rgba(0,255,213,.08); overflow:hidden;}
+  .pane{position:relative; z-index:1; border:1px solid var(--stroke); background:linear-gradient(180deg, rgba(10,14,22,.85), rgba(10,14,22,.65)); border-radius:20px; box-shadow:0 0 30px rgba(0,255,213,.08); overflow:hidden;}
   .left{display:flex; flex-direction:column;}
   .hdr{
-    padding:12px 14px;
+    padding:14px 18px;
     border-bottom:1px solid rgba(0,255,213,.14);
     display:flex; align-items:center; justify-content:space-between; gap:10px;
   }
   .brand{display:flex; align-items:center; gap:12px; min-width:0;}
   .brandLogo{
-    width:46px; height:46px; flex:0 0 46px;
+    width:50px; height:50px; flex:0 0 50px;
     border-radius:14px;
-    background:
-      url('https://img.genially.com/67961b32a116fb001568a75e/673752a5-8d4d-40d1-9b5f-f04ebd91a27c.png')
-      center/contain no-repeat;
-    box-shadow:
-      0 0 0 2px rgba(0,255,213,.55),
-      0 0 28px rgba(0,255,213,.18),
-      0 0 12px rgba(0,255,213,.14) inset;
+    background: url('https://img.genially.com/67961b32a116fb001568a75e/673752a5-8d4d-40d1-9b5f-f04ebd91a27c.png') center/contain no-repeat;
+    box-shadow: 0 0 0 2px rgba(0,255,213,.55), 0 0 28px rgba(0,255,213,.18), 0 0 12px rgba(0,255,213,.14) inset;
     filter: drop-shadow(0 10px 18px rgba(0,0,0,.45));
   }
-  .brandText{
-    display:flex; flex-direction:column; gap:2px; min-width:0;
-  }
-  .brandText .t1{
-    font-weight:900; letter-spacing:.2px; font-size:13px; color:var(--txt);
-    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
-  }
-  .brandText .t2{
-    font-size:11px; color:rgba(234,255,255,.62);
-    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
-  }
-  .badge{font-size:12px; padding:6px 10px; border-radius:999px; border:1px solid rgba(0,255,213,.25); background:rgba(0,255,213,.06); color:var(--muted)}
-  .tabs{display:flex; flex-wrap:wrap; gap:8px; padding:10px 14px;}
+  .brandText{display:flex; flex-direction:column; gap:4px; min-width:0;}
+  .brandText .t1{font-weight:900; letter-spacing:.2px; font-size:14px; color:var(--txt); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .brandText .t2{font-size:12px; color:rgba(234,255,255,.62); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .badge{font-size:13px; padding:6px 12px; border-radius:999px; border:1px solid rgba(0,255,213,.25); background:rgba(0,255,213,.06); color:var(--muted)}
+  
+  .tabs{display:flex; flex-wrap:wrap; gap:10px; padding:14px 18px;}
   .tabBtn{
-    border:1px solid rgba(0,255,213,.18);
-    background:rgba(0,0,0,.25);
-    color:var(--muted);
-    padding:8px 10px;
-    border-radius:12px;
-    cursor:pointer;
-    font-weight:800;
-    font-size:12px;
-    transition:.15s;
+    border:2px solid transparent; background:rgba(0,0,0,.35); color:rgba(255,255,255,0.6);
+    padding:10px 14px; border-radius:14px; cursor:pointer; font-weight:800; font-size:14px; transition:all .2s;
   }
-  .tabBtn.active{
-    color:var(--txt);
-    border-color:rgba(0,255,213,.55);
-    box-shadow:0 0 18px rgba(0,255,213,.10);
-    background:rgba(0,255,213,.06);
-  }
-  .content{padding:0 14px 14px; overflow:auto; height:100%;}
-  .section{display:none; padding-bottom:18px;}
+  .tabBtn:hover{background:rgba(255,255,255,.05);}
+  
+  /* ЭСТЕТИКА: Подсветка активных вкладок */
+  .tabBtn[data-tab="tasks"].active   { border-color: var(--th-tasks); color: var(--th-tasks); box-shadow: 0 0 16px rgba(255,179,71,0.25); background: rgba(255,179,71,0.1); }
+  .tabBtn[data-tab="look"].active    { border-color: var(--th-look); color: var(--th-look); box-shadow: 0 0 16px rgba(255,105,180,0.25); background: rgba(255,105,180,0.1); }
+  .tabBtn[data-tab="gears"].active   { border-color: var(--th-gears); color: var(--th-gears); box-shadow: 0 0 16px rgba(0,250,154,0.25); background: rgba(0,250,154,0.1); }
+  .tabBtn[data-tab="screens"].active { border-color: var(--th-screens); color: var(--th-screens); box-shadow: 0 0 16px rgba(0,255,255,0.25); background: rgba(0,255,255,0.1); }
+  .tabBtn[data-tab="audio"].active   { border-color: var(--th-audio); color: var(--th-audio); box-shadow: 0 0 16px rgba(221,160,221,0.25); background: rgba(221,160,221,0.1); }
+  .tabBtn[data-tab="code"].active    { border-color: var(--th-code); color: var(--th-code); box-shadow: 0 0 16px rgba(135,206,250,0.25); background: rgba(135,206,250,0.1); }
+
+  .content{padding:0 18px 18px; overflow:auto; height:100%;}
+  .section{display:none; padding-bottom:20px;}
   .section.active{display:block;}
-  .card{
-    border:1px solid rgba(0,255,213,.14);
-    background:rgba(0,0,0,.18);
-    border-radius:16px;
-    padding:12px;
-    margin-top:10px;
+  
+  /* Карточки разделов */
+  .card{ border-radius:18px; padding:18px; margin-top:16px; background:rgba(0,0,0,.25); border:1px solid rgba(255,255,255,.05); }
+  
+  #sec_tasks .card   { border-color: rgba(255,179,71,0.2); }
+  #sec_look .card    { border-color: rgba(255,105,180,0.2); }
+  #sec_gears .card   { border-color: rgba(0,250,154,0.2); }
+  #sec_screens .card { border-color: rgba(0,255,255,0.2); }
+  #sec_audio .card   { border-color: rgba(221,160,221,0.2); }
+
+  /* ЭСТЕТИКА: Главные заголовки (Жирные и с неоном) */
+  .card h3 { font-size:17px; font-weight:900; text-transform:uppercase; letter-spacing:.5px; margin:0 0 16px; }
+  #sec_tasks h3   { color: var(--th-tasks); text-shadow: 0 0 12px rgba(255,179,71,0.5); }
+  #sec_look h3    { color: var(--th-look); text-shadow: 0 0 12px rgba(255,105,180,0.5); }
+  #sec_gears h3   { color: var(--th-gears); text-shadow: 0 0 12px rgba(0,250,154,0.5); }
+  #sec_screens h3 { color: var(--th-screens); text-shadow: 0 0 12px rgba(0,255,255,0.5); }
+  #sec_audio h3   { color: var(--th-audio); text-shadow: 0 0 12px rgba(221,160,221,0.5); }
+  #sec_code h3    { color: var(--th-code); text-shadow: 0 0 12px rgba(135,206,250,0.5); }
+
+  /* ЭСТЕТИКА: Мелкие подразделы (labels) с контрастным оттенком */
+  label { display:block; font-size:14px; font-weight:700; margin-bottom:8px; letter-spacing:.2px; }
+  #sec_tasks label   { color: var(--lbl-tasks); text-shadow: 0 0 8px rgba(255,228,181,0.3); }
+  #sec_look label    { color: var(--lbl-look); text-shadow: 0 0 8px rgba(255,182,193,0.3); }
+  #sec_gears label   { color: var(--lbl-gears); text-shadow: 0 0 8px rgba(152,251,152,0.3); }
+  #sec_screens label { color: var(--lbl-screens); text-shadow: 0 0 8px rgba(30,144,255,0.4); } /* Синий неон */
+  #sec_audio label   { color: var(--lbl-audio); text-shadow: 0 0 8px rgba(230,230,250,0.3); }
+
+  .row{display:grid; grid-template-columns: 1fr 1fr; gap:14px;}
+  .row3{display:grid; grid-template-columns: 1fr 1fr 1fr; gap:14px;}
+  
+  input[type="text"], input[type="number"], textarea, select {
+    width:100%; border-radius:12px; border:1px solid rgba(255,255,255,.1);
+    background:rgba(5,8,12,.7); color:var(--txt);
+    padding:12px 14px; outline:none; font-size:14px; transition: .2s;
   }
-  .card h3{margin:0 0 8px; font-size:13px; color:var(--txt);}
-  .row{display:grid; grid-template-columns: 1fr 1fr; gap:10px;}
-  .row3{display:grid; grid-template-columns: 1fr 1fr 1fr; gap:10px;}
-  label{display:block; font-size:12px; color:var(--muted); margin:0 0 6px;}
-  input[type="text"], input[type="number"], textarea, select, input[type="color"]{
-    width:100%; border-radius:12px; border:1px solid rgba(0,255,213,.16);
-    background:rgba(8,10,16,.55); color:var(--txt);
-    padding:10px 10px; outline:none;
+  input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:focus {
+    border-color: rgba(255,255,255,.4); background:rgba(10,15,22,.9);
   }
-  textarea{min-height:160px; resize:vertical; line-height:1.25;}
-  .help{font-size:12px; color:rgba(234,255,255,.70); margin-top:6px;}
-  .mini{font-size:11px; color:rgba(234,255,255,.62);}
-  .btnRow{display:flex; gap:10px; flex-wrap:wrap; padding:10px 14px 14px; border-top:1px solid rgba(0,255,213,.14);}
+  input[type="color"] { width:100%; height:44px; border-radius:12px; border:1px solid rgba(255,255,255,.1); background:rgba(5,8,12,.7); padding:4px; outline:none; cursor:pointer;}
+  
+  textarea{min-height:180px; resize:vertical; line-height:1.35;}
+  .help{font-size:13px; color:rgba(234,255,255,.8); margin-top:8px;}
+  .mini{font-size:12px; color:rgba(234,255,255,.65); line-height:1.4;}
+  
+  .btnRow{display:flex; gap:12px; flex-wrap:wrap; padding:14px 18px 18px; border-top:1px solid rgba(0,255,213,.14);}
   .btn{
-    border:none; cursor:pointer; border-radius:14px; padding:10px 14px; font-weight:900;
+    border:none; cursor:pointer; border-radius:14px; padding:12px 16px; font-weight:900; font-size: 14px;
     background:rgba(0,0,0,.25); color:var(--txt); border:1px solid rgba(0,255,213,.28);
-    box-shadow:0 0 18px rgba(0,255,213,.08);
-    transition:.15s;
+    box-shadow:0 0 18px rgba(0,255,213,.08); transition:.15s;
   }
   .btn:hover{transform:translateY(-1px); border-color:rgba(0,255,213,.65); box-shadow:0 0 26px rgba(0,255,213,.12);}
   .btn.primary{background:rgba(0,255,213,.10);}
   .btn.danger{border-color:rgba(255,43,43,.45); box-shadow:0 0 18px rgba(255,43,43,.10);}
   .btn.danger:hover{border-color:rgba(255,43,43,.85); box-shadow:0 0 26px rgba(255,43,43,.14);}
+  
   .right{display:flex; flex-direction:column;}
+  .previewTop{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 18px; border-bottom:1px solid rgba(0,255,213,.14);}
+  .previewTop .title{font-weight:900; font-size:14px; color:var(--muted);}
+  .previewTop .pill{font-size:13px; padding:6px 12px; border-radius:999px; border:1px solid rgba(0,255,213,.25); background:rgba(0,255,213,.06);}
   
-  .previewTop{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border-bottom:1px solid rgba(0,255,213,.14);}
-  .previewTop .title{font-weight:900; font-size:13px; color:var(--muted);}
-  .previewTop .pill{font-size:12px; padding:6px 10px; border-radius:999px; border:1px solid rgba(0,255,213,.25); background:rgba(0,255,213,.06);}
-  
-  /* Стили для вкладок превью */
-  .prevTabs { display:flex; gap:4px; background:rgba(0,0,0,.2); padding:4px; border-radius:10px; border:1px solid rgba(0,255,213,.15); }
-  .ptBtn { background:transparent; border:none; color:var(--muted); padding:4px 12px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:bold; transition:.15s; }
+  .prevTabs { display:flex; gap:6px; background:rgba(0,0,0,.3); padding:6px; border-radius:12px; border:1px solid rgba(0,255,213,.15); }
+  .ptBtn { background:transparent; border:none; color:var(--muted); padding:6px 14px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:bold; transition:.15s; }
   .ptBtn.active { background:rgba(0,255,213,.15); color:var(--txt); }
   .ptBtn:hover:not(.active) { background:rgba(255,255,255,.05); }
 
   iframe#preview{flex:1; width:100%; border:0; background:transparent;}
-  .twoLine{display:grid; grid-template-columns: 1fr; gap:8px;}
+  .twoLine{display:grid; grid-template-columns: 1fr; gap:10px;}
   .split{display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
-  .switch{display:flex; gap:10px; align-items:center; padding:10px; border:1px solid rgba(0,255,213,.14); border-radius:14px; background:rgba(0,0,0,.18);}
-  .switch input{transform:scale(1.15);}
-  .fileRow{display:grid; grid-template-columns: 1fr auto; gap:8px; align-items:end;}
+  .switch{display:flex; gap:12px; align-items:center; padding:12px; border:1px solid rgba(255,255,255,.1); border-radius:14px; background:rgba(0,0,0,.25); color: var(--txt); font-size: 14px;}
+  .switch input{transform:scale(1.25); margin:0;}
+  .fileRow{display:grid; grid-template-columns: 1fr auto; gap:10px; align-items:end;}
 
   /* footer */
   .footer{
-    padding:8px 14px 12px;
-    color:rgba(234,255,255,.55);
-    font-size:11px;
-    border-top:1px solid rgba(0,255,213,.10);
-    display:flex;
-    justify-content:space-between;
-    gap:10px;
+    padding:10px 18px 16px; color:rgba(234,255,255,.55); font-size:12px;
+    border-top:1px solid rgba(0,255,213,.10); display:flex; justify-content:space-between; gap:10px;
   }
   .footer .copy{white-space:nowrap;}
+
+  /* Красивый скроллбар для левой панели */
+  .content::-webkit-scrollbar { width: 8px; }
+  .content::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); border-radius: 10px; }
+  .content::-webkit-scrollbar-thumb { background: rgba(0,255,213,0.3); border-radius: 10px; }
+  .content::-webkit-scrollbar-thumb:hover { background: rgba(0,255,213,0.6); }
 </style>
 </head>
 <body>
@@ -147,15 +174,13 @@
         <div class="brandLogo" aria-label="English Bootcamp logo"></div>
         <div class="brandText">
           <div class="t1">Machine Game Editor by English Bootcamp</div>
-          <div class="t2">Настройка → предпросмотр → копирование iframe</div>
         </div>
       </div>
-      <div class="badge" id="badgeTasks">1 список / 10 заданий</div>
     </div>
 
-    <div style="padding: 10px 14px; border-bottom: 1px solid var(--stroke); display: flex; justify-content: space-between; align-items: center;">
+    <div style="padding: 14px 18px; border-bottom: 1px solid var(--stroke); display: flex; justify-content: space-between; align-items: center;">
       <label style="margin:0; font-weight:bold; color: var(--ui);">Language / Язык:</label>
-      <select id="langSelect" style="padding: 4px; border-radius: 4px; background: var(--panel2); color: var(--txt); border: 1px solid var(--stroke); outline: none;">
+      <select id="langSelect" style="width: auto; padding: 8px 12px; background: rgba(0,0,0,0.4);">
         <option value="ru" selected>Русский</option>
         <option value="en">English</option>
         <option value="de">Deutsch</option>
@@ -176,24 +201,24 @@
     <div class="content">
       <div class="section active" id="sec_tasks">
        <div class="card">
-          <h3><span id="tasksTitleCount">10</span> заданий (формат: вопрос | правильный | неправильные...)</h3>
+          <h3><span id="tasksTitleCount">10</span> заданий (вопрос | прав | неправ...)</h3>
           <label id="tasksLabel">Список заданий (10 строк)</label>
           <textarea id="tasksTA"></textarea>
           
           <div class="help">Пример: <b>I ___ running. | am | is | are</b> (первый ответ = правильный)</div>
           
-          <div class="help" style="font-size: 13px; margin-top:8px; line-height: 1.4;">
+          <div class="help" style="margin-top:10px; line-height: 1.5;">
             💡 <b>Перенос строки:</b> Напишите <code>[br]</code> там, где нужно разбить вопрос на 2 строки.<br>
             <b>Математика:</b> Используйте <code>\( \sqrt{169} \)</code> для корня или <code>\( \frac{1}{2} \)</code> для дроби с чертой.
           </div>
-          <div class="help" id="tasksWarn" style="display:none; margin-top:6px; color:rgba(255,180,180,.95);"></div>
+          <div class="help" id="tasksWarn" style="display:none; margin-top:8px; color:rgba(255,180,180,.95);"></div>
        </div>
 
        <div class="card">
           <h3 id="ttl_baseParams">Базовые параметры</h3>
-          <div class="grid2" style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:10px;">
+          <div class="grid2" style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:14px;">
             <div>
-              <label id="lbl_taskCount">Кол-во задач (4-14):</label>
+              <label id="lbl_taskCount">Кол-во задач:</label>
               <input type="number" id="taskCount" min="4" max="14" value="6">
             </div>
             <div>
@@ -207,9 +232,9 @@
           </div>
        </div>
 
-       <div class="card" style="border: 1px dashed var(--ui); background: rgba(0,255,213,0.05);">
-        <h3 style="color: var(--ui);">✨ Размер и положение вопроса</h3>
-        <div class="mini" style="font-size: 12px; line-height: 1.4; opacity: 1;">
+       <div class="card" style="border: 2px dashed rgba(255,179,71,0.4); background: rgba(255,179,71,0.05);">
+        <h3 style="color: var(--th-tasks);">✨ Размер и положение вопроса</h3>
+        <div class="mini" style="font-size: 13px; line-height: 1.5; opacity: 1; color: var(--txt);">
           Настраивается <b>мышкой на экране предпросмотра</b> (вкладка «Игра»)!<br>
           • Зажмите плашку, чтобы переместить.<br>
           • Потяните за правый нижний угол, чтобы изменить размер (текст перенесется автоматически).
@@ -234,15 +259,15 @@
               <input id="qFontSize" type="number" min="12" max="48" value="22"/>
             </div>
           </div>
-          <div class="row">
+          <div class="row" style="margin-top: 10px;">
             <div>
               <label>Вопрос — цвет</label>
               <input id="qColor" type="color" value="#eaffff"/>
             </div>
-            <div class="mini" style="align-self:end;">Плашка растягивается по размерам.</div>
+            <div class="mini" style="align-self:center;">Плашка растягивается по размерам.</div>
           </div>
 
-          <div class="row" style="margin-top: 8px;">
+          <div class="row" style="margin-top: 14px;">
             <div>
               <label>Вопрос — максимум строк</label>
               <input id="qMaxLines" type="number" min="1" max="6" value="2"/>
@@ -253,7 +278,7 @@
             </div>
           </div>
 
-          <hr style="border:none;border-top:1px solid rgba(0,255,213,.12);margin:12px 0;">
+          <hr style="border:none;border-top:1px solid rgba(255,255,255,.1);margin:16px 0;">
 
           <div class="row">
             <div>
@@ -272,7 +297,7 @@
             </div>
           </div>
 
-          <div class="row">
+          <div class="row" style="margin-top: 10px;">
             <div>
               <label>Ответы — цвет текста</label>
               <input id="aColor" type="color" value="#eaffff"/>
@@ -282,18 +307,18 @@
               <input id="aBgColor" type="color" value="#000000"/>
             </div>
           </div>
-          <div class="row">
+          <div class="row" style="margin-top: 10px;">
             <div>
-              <label>Прозрачность подложки (0..1)</label>
-              <div style="display:flex; align-items:center; gap:8px;">
-                <input id="aBgAlpha" type="range" min="0" max="1" step="0.05" value="0.5" style="margin:0; flex:1; accent-color: var(--ui);"/>
-                <span id="aBgAlphaVal" style="font-size:12px; color:var(--txt); width:28px; text-align:right;">0.5</span>
+              <label>Прозрачность подложки</label>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <input id="aBgAlpha" type="range" min="0" max="1" step="0.05" value="0.5" style="margin:0; flex:1; accent-color: var(--th-tasks);"/>
+                <span id="aBgAlphaVal" style="font-size:14px; color:var(--txt); width:28px; text-align:right;">0.5</span>
               </div>
             </div>
             <div></div>
           </div>
 
-          <hr style="border:none;border-top:1px solid rgba(0,255,213,.12);margin:12px 0;">
+          <hr style="border:none;border-top:1px solid rgba(255,255,255,.1);margin:16px 0;">
 
           <div class="row">
             <div>
@@ -311,7 +336,7 @@
               <input id="timerFontSize" type="number" min="12" max="72" value="38"/>
             </div>
           </div>
-          <div class="row">
+          <div class="row" style="margin-top: 10px;">
             <div>
               <label>Таймер — цвет</label>
               <input id="timerColor" type="color" value="#eaffff"/>
@@ -337,7 +362,7 @@
               <input id="uiColor" type="color" value="#00ffd5"/>
             </div>
           </div>
-          <div class="row">
+          <div class="row" style="margin-top: 14px;">
             <div>
               <label>Толщина свечения (px)</label>
               <input id="uiGlowSize" type="number" min="0" max="60" value="22"/>
@@ -364,7 +389,7 @@
             </div>
           </div>
 
-          <div class="row">
+          <div class="row" style="margin-top: 14px;">
             <div class="fileRow">
               <div>
                 <label>URL фона (если выбран URL)</label>
@@ -372,7 +397,7 @@
               </div>
               <div>
                 <label>Файл</label>
-                <input id="bgFile" type="file" accept="image/*"/>
+                <input id="bgFile" type="file" accept="image/*" style="padding: 10px 8px;"/>
               </div>
             </div>
           </div>
@@ -389,7 +414,7 @@
               </div>
               <div>
                 <label>Файл</label>
-                <input id="heartFile" type="file" accept="image/*"/>
+                <input id="heartFile" type="file" accept="image/*" style="padding: 10px 8px;"/>
               </div>
             </div>
           </div>
@@ -401,7 +426,7 @@
             <div></div> 
           </div>
 
-          <div class="row">
+          <div class="row" style="margin-top: 14px;">
             <div class="fileRow">
               <div>
                 <label id="lbl_timerUrl">Иконка таймера (URL)</label>
@@ -409,7 +434,7 @@
               </div>
               <div>
                 <label>Файл</label>
-                <input id="timerFile" type="file" accept="image/*"/>
+                <input id="timerFile" type="file" accept="image/*" style="padding: 10px 8px;"/>
               </div>
             </div>
           </div>
@@ -421,7 +446,7 @@
             <div></div> 
           </div>
 
-          <div class="row">
+          <div class="row" style="margin-top: 14px;">
             <div class="fileRow">
               <div>
                 <label>Маркер прогресса (URL)</label>
@@ -429,7 +454,7 @@
               </div>
               <div>
                 <label>Файл</label>
-                <input id="markerFile" type="file" accept="image/*"/>
+                <input id="markerFile" type="file" accept="image/*" style="padding: 10px 8px;"/>
               </div>
             </div>
             <div class="fileRow">
@@ -439,12 +464,12 @@
               </div>
               <div>
                 <label>Файл</label>
-                <input id="qPanelFile" type="file" accept="image/*"/>
+                <input id="qPanelFile" type="file" accept="image/*" style="padding: 10px 8px;"/>
               </div>
             </div>
           </div>
 
-          <div class="row">
+          <div class="row" style="margin-top: 14px;">
             <div class="fileRow">
               <div>
                 <label>Шестерёнка (URL)</label>
@@ -452,7 +477,7 @@
               </div>
               <div>
                 <label>Файл</label>
-                <input id="gearFile" type="file" accept="image/*"/>
+                <input id="gearFile" type="file" accept="image/*" style="padding: 10px 8px;"/>
               </div>
             </div>
             <div class="fileRow">
@@ -462,7 +487,7 @@
               </div>
               <div>
                 <label>Файл</label>
-                <input id="centerFile" type="file" accept="image/*"/>
+                <input id="centerFile" type="file" accept="image/*" style="padding: 10px 8px;"/>
               </div>
             </div>
           </div>
@@ -479,8 +504,8 @@
 
       <div class="section" id="sec_gears">
         
-        <div class="card" style="border-color: rgba(0,255,213,0.5); background: rgba(0,255,213,0.05);">
-          <h3>📐 Размеры и положение композиции</h3>
+        <div class="card" style="border-color: rgba(0,250,154,0.4); background: rgba(0,250,154,0.05);">
+          <h3 style="color: var(--th-gears);">📐 Размеры и положение композиции</h3>
           <div class="row">
             <div>
               <label>Размер центральной фигуры (px)</label>
@@ -491,17 +516,17 @@
               <input id="gearSizePx" type="number" min="30" max="350" value="148"/>
             </div>
           </div>
-          <div class="row" style="margin-top: 10px;">
+          <div class="row" style="margin-top: 14px;">
             <div>
-              <label>Сдвиг механизма (X, % или px)</label>
+              <label>Сдвиг механизма (X, %/px)</label>
               <input id="mechX" type="text" value="50%"/>
             </div>
             <div>
-              <label>Сдвиг механизма (Y, % или px)</label>
+              <label>Сдвиг механизма (Y, %/px)</label>
               <input id="mechY" type="text" value="60%"/>
             </div>
           </div>
-          <div class="mini" style="margin-top:8px; color:var(--ui); font-size:12px;">💡 Весь механизм можно двигать единым блоком при помощи мышки прямо на экране предпросмотра (вкладка "Игра")!</div>
+          <div class="mini" style="margin-top:12px; color:var(--txt); font-size:13px;">💡 Весь механизм можно двигать единым блоком при помощи мышки прямо на экране предпросмотра (вкладка "Игра")!</div>
         </div>
 
         <div class="card">
@@ -512,15 +537,15 @@
               <input id="gearCount" type="number" min="2" max="5" value="3"/>
             </div>
             <div>
-              <label>Вращение вокруг своей оси</label>
+              <label>Ось вращения</label>
               <div class="switch">
                 <input id="spinSelf" type="checkbox" checked>
-                <div>Вкл/выкл</div>
+                <div>Вкл/выкл самовращение</div>
               </div>
             </div>
           </div>
 
-          <div class="row">
+          <div class="row" style="margin-top: 14px;">
             <div>
               <label>Скорость орбиты (вокруг центра)</label>
               <input id="orbitSpeed" type="number" min="0.1" max="3" step="0.05" value="0.75"/>
@@ -531,7 +556,7 @@
             </div>
           </div>
 
-          <div class="row3">
+          <div class="row3" style="margin-top: 14px;">
             <div>
               <label>Подъём центра (px)</label>
               <input id="centerLift" type="number" min="-200" max="200" value="49"/>
@@ -541,16 +566,15 @@
               <input id="gearGap" type="number" min="0" max="40" value="5"/>
             </div>
             <div>
-              <label>Коэф. радиуса K</label>
+              <label>Радиус K</label>
               <input id="orbitK" type="number" min="0.6" max="1.2" step="0.01" value="0.80"/>
             </div>
           </div>
 
-          <div class="row">
+          <div class="row" style="margin-top: 14px;">
             <div>
-              <label>Смещение подписи ответа (Y, px)</label>
+              <label>Смещение ответа на шестеренке (Y, px)</label>
               <input id="aShiftY" type="number" min="-80" max="80" value="0"/>
-              <div class="mini">Сдвиг текста на шестеренках вверх/вниз</div>
             </div>
           </div>
         </div>
@@ -565,12 +589,12 @@
               <input id="gameTitle" type="text" value="Heart of the Stone Machine"/>
             </div>
             <div>
-              <label>Текст на кнопке Start</label>
+              <label>Текст кнопки "Start"</label>
               <input id="startBtnText" type="text" value="START"/>
             </div>
           </div>
 
-          <div class="row">
+          <div class="row" style="margin-top: 14px;">
             <div>
               <label>Старт: заголовок</label>
               <input id="startTitle" type="text" value="Heart of the Stone Machine"/>
@@ -581,7 +605,18 @@
             </div>
           </div>
 
+          <hr style="border:none;border-top:1px solid rgba(255,255,255,.1);margin:16px 0;">
+
+          <!-- НОВОЕ ПОЛЕ: КНОПКА ИГРАТЬ СНОВА -->
           <div class="row">
+            <div>
+              <label>Кнопка "Играть снова"</label>
+              <input id="playAgainText" type="text" value="PLAY AGAIN"/>
+            </div>
+            <div></div>
+          </div>
+
+          <div class="row" style="margin-top: 14px;">
             <div>
               <label>Win: заголовок</label>
               <input id="winTitle" type="text" value="You Win!"/>
@@ -592,7 +627,7 @@
             </div>
           </div>
 
-          <div class="row">
+          <div class="row" style="margin-top: 14px;">
             <div>
               <label>Time out: заголовок</label>
               <input id="lostTitle" type="text" value="You Lost!"/>
@@ -603,7 +638,7 @@
             </div>
           </div>
 
-          <div class="row">
+          <div class="row" style="margin-top: 14px;">
             <div>
               <label>Game Over: заголовок</label>
               <input id="overTitle" type="text" value="Game Over"/>
@@ -651,7 +686,7 @@
               <input id="ovTitleSize" type="number" min="18" max="72" value="52"/>
             </div>
           </div>
-          <div class="row">
+          <div class="row" style="margin-top: 10px;">
             <div>
               <label>Title — цвет</label>
               <input id="ovTitleColor" type="color" value="#eaffff"/>
@@ -659,7 +694,7 @@
             <div></div>
           </div>
 
-          <hr style="border:none;border-top:1px solid rgba(0,255,213,.12);margin:12px 0;">
+          <hr style="border:none;border-top:1px solid rgba(255,255,255,.1);margin:16px 0;">
 
           <div class="row">
             <div>
@@ -677,7 +712,7 @@
               <input id="ovTextSize" type="number" min="12" max="32" value="18"/>
             </div>
           </div>
-          <div class="row">
+          <div class="row" style="margin-top: 10px;">
             <div>
               <label>Текст — цвет</label>
               <input id="ovTextColor" type="color" value="#eaffff"/>
@@ -698,7 +733,7 @@
               <input id="overlayAlpha" type="number" min="0" max="1" step="0.01" value="0.58"/>
             </div>
           </div>
-          <div class="row">
+          <div class="row" style="margin-top: 14px;">
             <div>
               <label>Поднять карточку (vh)</label>
               <input id="overlayLiftVh" type="number" min="-20" max="20" step="0.5" value="-4"/>
@@ -716,26 +751,26 @@
 
       <div class="section" id="sec_audio">
         <div class="card">
-          <h3>Музыка</h3>
+          <h3>Музыка и звуки</h3>
           <div class="row">
             <div>
               <label>Файл музыки (mp3)</label>
-              <input id="musicFile" type="file" accept="audio/mpeg,audio/mp3"/>
+              <input id="musicFile" type="file" accept="audio/mpeg,audio/mp3" style="padding: 10px 8px;"/>
               <div class="mini">Музыка встраивается прямо в код игры.</div>
             </div>
             <div>
-              <label>Громкость музыки (0..1)</label>
+              <label>Громкость музыки</label>
               <input id="musicVol" type="number" min="0" max="1" step="0.05" value="0.55"/>
             </div>
           </div>
 
-          <div class="row">
+          <div class="row" style="margin-top: 14px;">
             <div>
-              <label>Громкость SFX (0..1)</label>
+              <label>Громкость спецэффектов</label>
               <input id="sfxVol" type="number" min="0" max="1" step="0.05" value="0.60"/>
             </div>
             <div>
-              <label>Громкость “тика” (0..1)</label>
+              <label>Громкость “тика” таймера</label>
               <input id="tickVol" type="number" min="0" max="1" step="0.05" value="0.08"/>
             </div>
           </div>
@@ -747,9 +782,9 @@
           <h3>iframe для Genially</h3>
           <div class="mini">Нажми «Скопировать iframe…». Если автокопирование заблокировано, код выделится — нажми Ctrl+C. (Пунктирная рамка не копируется!)</div>
           <textarea id="iframeOut" readonly spellcheck="false"
-            style="width:100%;height:44vh;min-height:260px;resize:vertical;
-                   background:rgba(0,0,0,.25);border:1px solid rgba(0,255,213,.25);
-                   border-radius:12px;color:#eaffff;padding:10px;font-size:12px;line-height:1.2;"></textarea>
+            style="width:100%;height:44vh;min-height:280px;resize:vertical;
+                   background:rgba(0,0,0,.45);border:1px solid rgba(135,206,250,.4);
+                   border-radius:12px;color:#eaffff;padding:14px;font-size:13px;line-height:1.3;"></textarea>
         </div>
       </div>
 
@@ -911,7 +946,6 @@ He___books every day(to read). | reads | read | reading
 
 if($('tasksTA')) $('tasksTA').value = defaultTasks;
 
-/* Обновление значения ползунка прозрачности */
 if($('aBgAlpha')) {
   $('aBgAlpha').addEventListener('input', function() {
     if($('aBgAlphaVal')) $('aBgAlphaVal').textContent = this.value;
@@ -951,7 +985,7 @@ let mechState = {
   transform: 'translate(-50%, -50%)'
 };
 
-/* Прием координат от перетаскивания (без автоматической перезагрузки) */
+/* Прием координат от перетаскивания */
 window.addEventListener('message', e => {
   if (e.data) {
     if (e.data.type === 'qUpdate') {
@@ -1096,7 +1130,6 @@ function buildGameHtml(state, isPreviewMode = false, viewMode = 'screen'){
 
   const MUSIC_URL = state.musicDataURL || "";
 
-  // Скрипт визуального редактора плашки и механизма (только для предпросмотра)
   const visualEditorScript = isPreviewMode ? `
     <script>
       function makeDraggable(el, typeName) {
@@ -1119,10 +1152,9 @@ function buildGameHtml(state, isPreviewMode = false, viewMode = 'screen'){
 
          el.addEventListener('mousedown', function(e) {
             if(typeof stopTimer === 'function') stopTimer();
-            if(typeName === 'mechUpdate' && (e.target.closest('.gear') || e.target.closest('#center'))) return; // Не мешаем кликам
-
+            if(typeName === 'mechUpdate' && (e.target.closest('.gear') || e.target.closest('#center'))) return; 
+            
             const rect = el.getBoundingClientRect();
-            // Игнорируем уголок изменения размера для вопроса
             if (typeName === 'qUpdate' && (e.clientX - rect.left) > rect.width - 25 && (e.clientY - rect.top) > rect.height - 25) return;
             
             isDragging = true;
@@ -1130,7 +1162,6 @@ function buildGameHtml(state, isPreviewMode = false, viewMode = 'screen'){
             startY = e.clientY;
 
             const parentRect = el.parentElement.getBoundingClientRect();
-            // Вычисляем абсолютные пиксели относительно родителя, игнорируя текущий transform
             const absoluteLeft = rect.left - parentRect.left;
             const absoluteTop = rect.top - parentRect.top;
 
@@ -1158,7 +1189,6 @@ function buildGameHtml(state, isPreviewMode = false, viewMode = 'screen'){
             }
          });
 
-         // Защита от эффекта снежного кома
          if (typeName === 'qUpdate') {
              let lastW = el.offsetWidth;
              let lastH = el.offsetHeight;
@@ -1501,7 +1531,7 @@ const FW_TYPE = "${state.fwType}";
 const FW_COLOR = "${state.fwColor}";
 
 const TEXTS = {
-  gameTitle: ${JSON.stringify(t.gameTitle)}, startBtnText: ${JSON.stringify(t.startBtnText)},
+  gameTitle: ${JSON.stringify(t.gameTitle)}, startBtnText: ${JSON.stringify(t.startBtnText)}, playAgainText: ${JSON.stringify(t.playAgainText)},
   startTitle: ${JSON.stringify(t.startTitle)}, startTask: ${JSON.stringify(t.startText)},
   winTitle: ${JSON.stringify(t.winTitle)}, winText: ${JSON.stringify(t.winText)},
   lostTitle: ${JSON.stringify(t.lostTitle)}, lostText: ${JSON.stringify(t.lostText)},
@@ -1599,7 +1629,7 @@ function startTimer(){
     if(timeLeft <= DANGER_AT){ timerWrap.classList.add("danger"); sfxTick(); }else{ timerWrap.classList.remove("danger"); }
     if(timeLeft <= 0){
       ended = true; stopTimer(); sfxLoseEpic();
-      setOverlay({ title: TEXTS.lostTitle, text: TEXTS.lostText, danger:true, showMask:false, buttons:[{text:"PLAY AGAIN", kind:"danger", onClick: ()=> startGame(true)}] });
+      setOverlay({ title: TEXTS.lostTitle, text: TEXTS.lostText, danger:true, showMask:false, buttons:[{text: TEXTS.playAgainText, kind:"danger", onClick: ()=> startGame(true)}] });
     }
   }, 1000);
 }
@@ -1610,7 +1640,7 @@ function nextQuestion(){
   current = qDeck.shift();
   if(!current){
     ended = true; stopTimer(); sfxWin();
-    setOverlay({ title: TEXTS.winTitle, text: TEXTS.winText, danger:false, showMask:false, buttons:[{text:"PLAY AGAIN", kind:"", onClick: ()=> startGame(true)}] });
+    setOverlay({ title: TEXTS.winTitle, text: TEXTS.winText, danger:false, showMask:false, buttons:[{text: TEXTS.playAgainText, kind:"", onClick: ()=> startGame(true)}] });
     return;
   }
   qText.innerHTML = "";
@@ -1644,7 +1674,7 @@ function onChoose(gearEl){
     if(score >= TARGET_SCORE){
       ended = true; stopTimer(); sfxWinEpic(); 
       if (typeof startFireworks === 'function') startFireworks();
-      setTimeout(() => { setOverlay({ title: TEXTS.winTitle, text: TEXTS.winText, danger: false, showMask: false, buttons: [{text: "PLAY AGAIN", kind: "", onClick: () => startGame(true)}] }); }, 3000); 
+      setTimeout(() => { setOverlay({ title: TEXTS.winTitle, text: TEXTS.winText, danger: false, showMask: false, buttons: [{text: TEXTS.playAgainText, kind: "", onClick: () => startGame(true)}] }); }, 3000); 
       return;
     }
     sfxCorrect(); nextQuestion();
@@ -1653,7 +1683,7 @@ function onChoose(gearEl){
     centerEl.classList.add("wrong", "shake"); centerEl._glowTimeout = setTimeout(() => centerEl.classList.remove("wrong", "shake"), 400);
     if(lives <= 0){
       ended = true; stopTimer(); sfxLoseEpic(); 
-      setOverlay({ title: TEXTS.overTitle, text: TEXTS.overText, danger: true, showMask: false, buttons: [{text: "PLAY AGAIN", kind: "danger", onClick: () => startGame(true)}] });
+      setOverlay({ title: TEXTS.overTitle, text: TEXTS.overText, danger: true, showMask: false, buttons: [{text: TEXTS.playAgainText, kind: "danger", onClick: () => startGame(true)}] });
     } else { sfxWrong(); }
   }
 }
@@ -1806,7 +1836,7 @@ async function collectState(){
     musicDataURL: musicData || "", musicVol: Math.max(0, Math.min(1, +$('musicVol')?.value || 0.55)), sfxVol: Math.max(0, Math.min(1, +$('sfxVol')?.value || 0.60)), tickVol: Math.max(0, Math.min(1, +$('tickVol')?.value || 0.08)),
     
     texts:{
-      gameTitle: getStr('gameTitle', "Heart of the Stone Machine"), startBtnText: getStr('startBtnText', "START"),
+      gameTitle: getStr('gameTitle', "Heart of the Stone Machine"), startBtnText: getStr('startBtnText', "START"), playAgainText: getStr('playAgainText', "PLAY AGAIN"),
       startTitle: getStr('startTitle', "Heart of the Stone Machine"), startText: getStr('startText', "Start the stone mechanism..."),
       winTitle: getStr('winTitle', "You Win!"), winText: getStr('winText', "The stone machine awakens."),
       lostTitle: getStr('lostTitle', "You Lost!"), lostText: getStr('lostText', "Time has stopped."),
@@ -1868,7 +1898,9 @@ if($('resetBtn')) $('resetBtn').addEventListener('click', ()=>{
   setVal('ovTextFont', "Arial, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"); setVal('ovTextSize', 18); setVal('ovTextColor', "#eaffff");
 
   setVal('gearCount', 3); setChk('spinSelf', true); setVal('orbitSpeed', 0.75); setVal('spinSpeed', 1); setVal('centerLift', 49); setVal('gearGap', 5); setVal('orbitK', 0.80);
-  setVal('gameTitle', "Heart of the Stone Machine"); setVal('startBtnText', "START"); setVal('startTitle', "Heart of the Stone Machine"); setVal('startText', "Start the stone mechanism. Choose the correct gear and fill all 10 markers before time runs out.");
+  
+  setVal('gameTitle', "Heart of the Stone Machine"); setVal('startBtnText', "START"); setVal('playAgainText', "PLAY AGAIN");
+  setVal('startTitle', "Heart of the Stone Machine"); setVal('startText', "Start the stone mechanism. Choose the correct gear and fill all 10 markers before time runs out.");
   setVal('winTitle', "You Win!"); setVal('winText', "The stone machine awakens. Well done!"); setVal('lostTitle', "You Lost!"); setVal('lostText', "Time has stopped the mechanism."); setVal('overTitle', "Game Over"); setVal('overText', "No lives left. Try again!");
   
   setVal('overlayBg', "#000000"); setVal('overlayAlpha', 0.58); setVal('overlayLiftVh', -4); setChk('btnNeonHover', true);
@@ -1889,35 +1921,35 @@ const translations = {
   ru: {
     tasks: "Задания", look: "Внешний вид", gears: "Шестерёнки", screens: "Заставки",
     langLabel: "Язык интерфейса:", baseParams: "Базовые параметры",
-    taskCount: "Кол-во задач (4-14):", timePerQ: "Время на вопрос (сек):", lives: "Жизни:",
+    taskCount: "Кол-во задач:", timePerQ: "Время (сек):", lives: "Жизни:",
     tasksLabel: "Список заданий", applyBtn: "Обновить превью",
     copyBtn: "Скопировать iframe для Genially", resetBtn: "Сбросить к базовым"
   },
   en: {
     tasks: "Tasks", look: "Appearance", gears: "Gears", screens: "Screens",
     langLabel: "Language:", baseParams: "Basic Parameters",
-    taskCount: "Tasks count (4-14):", timePerQ: "Time per question (sec):", lives: "Lives:",
+    taskCount: "Tasks count:", timePerQ: "Time per Q (sec):", lives: "Lives:",
     tasksLabel: "Task List", applyBtn: "Update Preview",
     copyBtn: "Copy iframe for Genially", resetBtn: "Reset to Default"
   },
   de: {
     tasks: "Aufgaben", look: "Aussehen", gears: "Zahnräder", screens: "Bildschirme",
     langLabel: "Sprache:", baseParams: "Basisparameter",
-    taskCount: "Aufgabenanzahl (4-14):", timePerQ: "Zeit pro Frage (sek):", lives: "Leben:",
+    taskCount: "Aufgabenanzahl:", timePerQ: "Zeit pro Frage:", lives: "Leben:",
     tasksLabel: "Aufgabenliste", applyBtn: "Vorschau aktualisieren",
     copyBtn: "Iframe für Genially kopieren", resetBtn: "Auf Standard zurücksetzen"
   },
   fr: {
     tasks: "Tâches", look: "Apparence", gears: "Engrenages", screens: "Écrans",
     langLabel: "Langue:", baseParams: "Paramètres de base",
-    taskCount: "Nombre de tâches (4-14):", timePerQ: "Temps par question (sec):", lives: "Vies:",
+    taskCount: "Nombre de tâches:", timePerQ: "Temps/question:", lives: "Vies:",
     tasksLabel: "Liste des tâches", applyBtn: "Mettre à jour l'aperçu",
     copyBtn: "Copier l'iframe pour Genially", resetBtn: "Réinitialiser par défaut"
   },
   es: {
     tasks: "Tareas", look: "Apariencia", gears: "Engranajes", screens: "Pantallas",
     langLabel: "Idioma:", baseParams: "Parámetros básicos",
-    taskCount: "Número de tareas (4-14):", timePerQ: "Tiempo por pregunta (seg):", lives: "Vidas:",
+    taskCount: "Número de tareas:", timePerQ: "Tiempo/pregunta:", lives: "Vidas:",
     tasksLabel: "Lista de tareas", applyBtn: "Actualizar vista previa",
     copyBtn: "Copiar iframe para Genially", resetBtn: "Restablecer por defecto"
   }
